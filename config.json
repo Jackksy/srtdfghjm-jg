@@ -1,0 +1,51 @@
+{
+  "allowed_media_types": [
+    "photo",
+    "video"
+  ],
+  "base_domains": [
+    "https://fr.erome.com",
+    "https://www.erome.com",
+    "https://es.erome.com",
+    "https://en.erome.com",
+    "https://erome.com"
+  ],
+  "check_interval": 15,
+  "cleanup_after_each_item": true,
+  "dedup_max_entries": 5000,
+  "detail_concurrency": 3,
+  "download_chunk_size_kb": 1024,
+  "download_concurrency": 4,
+  "enable_group_send": true,
+  "explore_max_candidates_per_page": 120,
+  "explore_page_delay_sec": 0.8,
+  "explore_pages": 5,
+  "group_chunk_size": 8,
+  "hashtag_channels": {
+    "#novinhas": "-1003885673731",
+    "#bucetinha": "-1003533500995"
+  },
+  "hashtags": [
+    "#novinhas",
+    "#bucetinha"
+  ],
+  "max_candidates_per_page": 80,
+  "max_media_per_hashtag": 800,
+  "max_process_per_cycle": 40,
+  "max_search_retries": 2,
+  "max_temp_files": 100,
+  "page_concurrency": 2,
+  "page_delay_sec": 0.8,
+  "pages_per_hashtag": 8,
+  "processed_store": "./processed_media.json",
+  "rate_limit_backoff_sec": 30,
+  "request_timeout_sec": 15,
+  "send_concurrency": 2,
+  "telegram_channel_id": "-1003885673731",
+  "telegram_timeout_sec": 120,
+  "telegram_token": "7555359276:AAG9lPth3vSgAH2RskT0rSyihY813vRQQpM",
+  "temp_media_dir": "./temp_media",
+  "temp_ttl_minutes": 60,
+  "use_stream_upload": false,
+  "website_url": "https://fr.erome.com/explore"
+}

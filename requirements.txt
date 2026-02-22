@@ -1,0 +1,8 @@
+requests
+beautifulsoup4
+python-telegram-bot>=20,<21
+cloudscraper
+aiofiles
+uvloop
+flask
+gunicorn

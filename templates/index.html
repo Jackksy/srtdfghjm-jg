@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erome Bot Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+    <div class="container glass-panel">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-robot"></i>
+                <h2>BotAdmin</h2>
+            </div>
+            <nav class="nav-links">
+                <a href="#dashboard" class="nav-item active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-line"></i> Painel Geral
+                </a>
+                <a href="#config" class="nav-item" data-tab="config">
+                    <i class="fa-solid fa-cog"></i> Configurar Bot
+                </a>
+                <a href="#logs" class="nav-item" data-tab="logs">
+                    <i class="fa-solid fa-terminal"></i> Terminal / Logs
+                </a>
+            </nav>
+            <div class="status-indicator">
+                <div class="status-dot offline" id="sidebar-status-dot"></div>
+                <span id="sidebar-status-text">OFFLINE</span>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header>
+                <div class="header-title">
+                    <h1 id="page-title">Painel de Controle</h1>
+                    <p class="subtitle" id="page-subtitle">Controle e monitore a execução do seu bot</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="refresh-btn">
+                        <i class="fa-solid fa-rotate-right"></i> Atualizar
+                    </button>
+                </div>
+            </header>
+
+            <div class="tab-content active" id="tab-dashboard">
+                <div class="dashboard-grid">
+                    <div class="card glass-card control-card">
+                        <h3><i class="fa-solid fa-power-off"></i> Controle do Bot</h3>
+                        <p>Inicie ou pare o motor de buscas interativo</p>
+                        <div class="control-actions">
+                            <button class="btn btn-success" id="btn-start">
+                                <i class="fa-solid fa-play"></i> Iniciar Bot
+                            </button>
+                            <button class="btn btn-danger" id="btn-stop" disabled>
+                                <i class="fa-solid fa-stop"></i> Parar Bot
+                            </button>
+                        </div>
+                        <div class="status-badge mt-4" id="main-status-badge">
+                            <div class="status-dot offline"></div>
+                            <span>Desligado (Offline)</span>
+                        </div>
+                    </div>
+                    <div class="card glass-card info-card">
+                        <h3><i class="fa-solid fa-circle-info"></i> Informações do Sistema</h3>
+                        <ul class="info-list">
+                            <li><span>Motor Python:</span> <span class="highlight">v3.12</span></li>
+                            <li><span>Arquivo Base:</span> <span class="highlight" id="sys-bot-file">sy.py</span></li>
+                            <li><span>Tempo Online:</span> <span class="highlight" id="sys-uptime">00:00:00</span></li>
+                            <li><span>Linhas de Log:</span> <span class="highlight" id="sys-log-count">0 linhas</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="section-title mt-5">Logs Recentes</h3>
+                <div class="terminal-preview glass-card" id="mini-terminal">
+                    <p class="log-line system-log">[Sistema] Aguardando o bot iniciar...</p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-config">
+                <div class="card glass-card form-container">
+                    <div class="form-header">
+                        <h3><i class="fa-solid fa-sliders"></i> Configurações do Robô</h3>
+                        <div class="form-actions">
+                            <button class="btn btn-primary" id="btn-save-config">
+                                <i class="fa-solid fa-save"></i> Salvar Alterações
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-sm op-7 mb-4">Edite os parâmetros globais e o direcionamento das mídias. As
+                        configurações ficam salvas.</p>
+
+                    <div class="settings-grid" id="settings-general">
+                        <h4 class="settings-section-title">Configurações Base Globais</h4>
+                        <div class="input-group">
+                            <label>Token Padrão (Global) do seu Bot Telegram</label>
+                            <input type="text" id="cfg-telegram-token" class="glass-input"
+                                placeholder="ex: 12345:ABCDEF...">
+                        </div>
+                        <div class="input-group">
+                            <label>Canal de Destino Padrão (Global)</label>
+                            <input type="text" id="cfg-telegram-channel" class="glass-input"
+                                placeholder="ex: @meu_canal ou -100xxx">
+                        </div>
+                        <div class="input-group">
+                            <label>URL Original de Busca</label>
+                            <input type="text" id="cfg-website-url" class="glass-input" placeholder="https://...">
+                        </div>
+                    </div>
+
+                    <div class="settings-grid mt-5" id="settings-engine"
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <h4 class="settings-section-title" style="grid-column: 1 / -1;">Configurações do Motor
+                            (Avançado)</h4>
+                        <div class="input-group">
+                            <label title="Quantas páginas de resultados de busca baixar por vez. Padrão: 2"
+                                style="cursor:help;">Páginas de Busca por Categoria</label>
+                            <input type="number" id="cfg-pages-hashtag" class="glass-input" placeholder="2">
+                        </div>
+                        <div class="input-group">
+                            <label title="Quantas mídias no máximo baixar para cada categoria/hashtag. Padrão: 200"
+                                style="cursor:help;">Max. Mídias por Categoria</label>
+                            <input type="number" id="cfg-max-media" class="glass-input" placeholder="200">
+                        </div>
+                        <div class="input-group">
+                            <label title="Tamanho do lote para envio ao Telegram por vez. Padrão: 20"
+                                style="cursor:help;">Tamanho do Lote (Batch)</label>
+                            <input type="number" id="cfg-batch-size" class="glass-input" placeholder="20">
+                        </div>
+                        <div class="input-group">
+                            <label title="Concorrência (Limites simultâneos de conexão). Padrão: 16"
+                                style="cursor:help;">Threads e Concorrência</label>
+                            <input type="number" id="cfg-download-conc" class="glass-input" placeholder="16">
+                        </div>
+                    </div>
+
+                    <div class="settings-section mt-5">
+                        <div class="flex-between" style="margin-bottom: 1rem;">
+                            <h4 class="settings-section-title" style="border: none; margin: 0;">Rotas & Categorias de
+                                Busca
+                            </h4>
+                            <button class="btn btn-success btn-sm" id="btn-add-route"><i class="fa-solid fa-plus"></i>
+                                Adicionar Categoria</button>
+                        </div>
+                        <p class="text-sm op-7 mb-3">Defina canais e tokens de bots específicos para cada categoria
+                            (#hashtag).</p>
+                        <div class="routes-container" id="routes-container">
+                            <!-- JS injected routes -->
+                        </div>
+                    </div>
+
+                    <div class="alert" id="config-alert"></div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-logs">
+                <div class="card glass-card terminal-container">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="terminal-title">sy.py - Terminal ao vivo</span>
+                        <button class="btn btn-icon" id="clear-logs"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                    <div class="terminal-body" id="full-terminal">
+                        <div class="log-line system-log">Inicializando conexão com o terminal...</div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
